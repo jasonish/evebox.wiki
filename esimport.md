@@ -21,3 +21,41 @@ Options:
   -u, --username string         Username
   -v, --verbose                 Verbose output
 ```
+
+## Configuration File
+
+The *esimport* command can use a YAML configuration file covering most of the command line arguments.
+
+```
+# The eve log file to read. Only one allowed.
+input: /var/log/suricata/eve.json
+
+# Elastic Search URL
+elasticsearch: http://10.16.1.10:9200
+
+# Elastic Search username and password.
+#username: admin
+#password: password
+
+# Elastic Search index. -%{YYYY.MM.DD) will be appended, so this is just the
+# prefix.
+index: logstash
+
+# Disable TLS certificate check.
+#disable-certificate-check: true
+
+# When no bookmark is present start reading at the end of the file.
+end: true
+
+bookmark: true
+#bookmark-path: /var/tmp/eve.json.bookmark
+
+# Change the amount of events to batch per bulk request.
+#batch-size: 1000
+
+# Enable/disable geoip (default: true)
+geoip-enabled: true
+
+# Path to GeoIP database
+#geoip-database: /some/path
+```
