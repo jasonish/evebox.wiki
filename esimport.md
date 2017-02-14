@@ -1,0 +1,23 @@
+# esimport
+
+## Usage
+```
+$ ./evebox esimport -h
+Usage: evebox import [options] /path/to/eve.json
+
+Options:
+      --bookmark                Enable bookmarking
+      --bookmark-path string    Path to bookmark file
+  -c, --config string           Configuration file
+  -e, --elasticsearch string    Elastic Search URL
+      --end                     Start at end of file
+      --geoip-database string   Path to GeoIP (v2) database file
+      --geoip-enabled           Enable/disable GeoIP lookups (default true)
+      --index string            Elastic Search index prefix (default "evebox")
+  -k, --no-check-certificate    Disable certificate check
+      --oneshot                 One shot mode (exit on EOF)
+  -p, --password string         Password
+      --stdout                  Print events to stdout
+  -u, --username string         Username
+  -v, --verbose                 Verbose output
+```
