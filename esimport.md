@@ -53,9 +53,11 @@ bookmark: true
 # Change the amount of events to batch per bulk request.
 #batch-size: 1000
 
-# Enable/disable geoip (default: true)
-geoip-enabled: true
+geoip:
+  # GeoIP is enabled by default if a database can be found.
+  disabled: false
 
-# Path to GeoIP database
-#geoip-database: /some/path
+  # Path to the database, if not set some standard locations
+  # are checked.
+  #database: /some/path
 ```
