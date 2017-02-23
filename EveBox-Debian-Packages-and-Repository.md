@@ -4,12 +4,7 @@ Note that all packages are build directly out of the master branch as it is upda
 
 https://bintray.com/jasonish/evebox-development-debian/evebox/_latestVersion#files
 
-## Debian Stretch Repository Setup
+## Repository Setup
 ```
-echo "deb https://dl.bintray.com/jasonish/evebox-development-debian stretch main" | sudo tee -a /etc/apt/sources.list
-```
-
-## Debian Jessie Repository Setup
-```
-echo "deb https://dl.bintray.com/jasonish/evebox-development-debian jessie main" | sudo tee -a /etc/apt/sources.list
+echo "deb https://dl.bintray.com/jasonish/evebox-development-debian unstable main" | sudo tee /etc/apt/sources.list.d/evebox-unstable.list
 ```
