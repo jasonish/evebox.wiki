@@ -1,7 +1,7 @@
 # EveBox
 
 ## Packages
-* [Debian Packages / Repository](debian)
+* [Debian Packages / Repository](EveBox Debian Packages and Repository)
 
 ## Commands
 * [esimport](esimport)
