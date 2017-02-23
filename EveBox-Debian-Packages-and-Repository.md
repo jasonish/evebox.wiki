@@ -6,5 +6,8 @@ https://bintray.com/jasonish/evebox-development-debian/evebox/_latestVersion#fil
 
 ## Repository Setup
 ```
+sudo apt-get install apt-transport-https
+```
+```
 echo "deb https://dl.bintray.com/jasonish/evebox-development-debian unstable main" | sudo tee /etc/apt/sources.list.d/evebox-unstable.list
 ```
