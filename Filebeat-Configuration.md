@@ -1,27 +1,39 @@
-Filebeat can be configured to read the eve log file and send events to Logstash. It is not recommended to send the events directly to Elastic Search with filebeat as they won't be parsed as JSON documents and won't work as expected.
+# Filebeat Directly to Elastic Search
 
-The following has been tested to work with Filebeat 5.2.1 and Logstash 5.2.1, but is probably not an optimal configuration.
+Filebeat can be configured to send eve logs directly to Elastic Search. This is useful if you don't need extra processing by Logstash such as geo-ip looks or user agent parsing. An example configuration for sending eve logs directly to Elastic Search could look like:
+```
+filebeat.prospectors:
+- input_type: log
+  paths:
+    - /var/log/suricata/eve.json
+  json.keys_under_root: true
+
+#name: macos
+
+output.elasticsearch:
+  hosts: ["10.16.1.10:9200"]
+
+#logging.level: debug
+```
+
+# Filebeat to Elastic Search via Logstash
+
+Filebeat can also be configured to send logs to Logstash which can do further processing of the events before sending to Elastic Search.
 
 Example /etc/filebeat/filebeat.yml:
 ```
 filebeat:
 
-  # Not sure if this is required, or a good default location is used.
-  #registry_file: /var/lib/filebeat/registry
-
   prospectors:
 
-    - paths:
+    - input_type: log
+      paths:
         - /var/log/suricata/eve.json
-      fields:
-        type: eve
-        
+
 output:
   logstash:
     hosts:
       - logstash.hostname:5044
-  # Uncomment console for debugging.
-  #console
 ```
 
 And then Logstash will need the **beats** input plugin configured to listen on port 5044:
