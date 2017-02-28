@@ -1,4 +1,4 @@
-# Filebeat Directly to Elastic Search
+## Filebeat Directly to Elastic Search
 
 Filebeat can be configured to send eve logs directly to Elastic Search. This is useful if you don't need extra processing by Logstash such as geo-ip looks or user agent parsing. An example configuration for sending eve logs directly to Elastic Search could look like:
 ```
@@ -16,7 +16,7 @@ output.elasticsearch:
 #logging.level: debug
 ```
 
-# Filebeat to Elastic Search via Logstash
+## Filebeat to Elastic Search via Logstash
 
 Filebeat can also be configured to send logs to Logstash which can do further processing of the events before sending to Elastic Search.
 
