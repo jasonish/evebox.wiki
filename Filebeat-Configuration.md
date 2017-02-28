@@ -22,3 +22,13 @@ output:
   # Uncomment console for debugging.
   #console
 ```
+
+And then Logstash will need the **beats** input plugin configured to listen on port 5044:
+```
+input {
+    beats {
+        port => 5044
+        codec => json
+    }
+}
+```
