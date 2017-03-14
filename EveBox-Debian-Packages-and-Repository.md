@@ -9,10 +9,10 @@ https://evebox.org/files/debian/pool/main/e/evebox/
 sudo apt-get install apt-transport-https
 ```
 ```
-sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 5BCF00E8E6530A4A
+wget -qO - https://evebox.org/files/GPG-KEY-evebox | sudo apt-key add -
 ```
 ```
-echo "deb https://dl.bintray.com/jasonish/evebox-development-debian unstable main" | sudo tee /etc/apt/sources.list.d/evebox-unstable.list
+echo "deb https://files.evebox.org/evebox/debian unstable main" | sudo tee /etc/apt/sources.list.d/evebox-unstable.list
 ```
 ```
 sudo apt-get update && sudo apt-get install evebox
