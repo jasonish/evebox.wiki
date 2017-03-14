@@ -13,5 +13,6 @@ docker run -it -p 5636:5636 --link elasticsearch jasonish/evebox:latest
 Or to connect to some other Elastic Search server:
 
 ```
-docker run -it -p 5636:5636 jasonish/evebox:latest -e http://elasticsearch.hostname.com:9200
+docker run -it -p 5636:5636 jasonish/evebox:latest \
+    -e http://elasticsearch.hostname.com:9200
 ```
