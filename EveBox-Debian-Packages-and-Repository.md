@@ -2,7 +2,7 @@ Note that all packages are build directly out of the master branch as it is upda
 
 ## Just The Packages
 
-https://bintray.com/jasonish/evebox-development-debian/evebox/_latestVersion#files
+https://evebox.org/files/debian/pool/main/e/evebox/
 
 ## Repository Setup
 ```
