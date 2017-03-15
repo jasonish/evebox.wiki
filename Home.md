@@ -1,5 +1,5 @@
 # EveBox
 
 ## Downloads and Packages
-* [Debian](EveBox-Debian-Packages-and-Repository)
+* [Debian / Ubuntu](EveBox-Debian-Packages-and-Repository)
 * [Docker](Docker)
