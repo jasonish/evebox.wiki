@@ -1,6 +1,6 @@
 ## Stable Release Repository
 
-**Note**: _Currently stable and development builds are the same. After the next release (0.7.0), the stable repository will track tagged releases only._
+**Note**: _Currently stable and development builds are the same. After the next release (0.6.0), the stable repository will track tagged releases only._
 
 ```
 cd /etc/yum.repos.d
