@@ -2,5 +2,5 @@
 
 ## Downloads and Packages
 * [Fedora / CentOS / EL Repository](EveBox-RPM-Repository)
-* [Debian / Ubuntu](EveBox-Debian-Packages-and-Repository)
+* [Debian / Ubuntu](EveBox-Debian-Repository)
 * [Docker](Docker)
