@@ -10,7 +10,6 @@ yum install evebox
 ## Development Build Repository
 
 ```
-cd /etc/yum.repos.d
-curl -OL https://evebox.org/files/rpm/development/evebox-development.repo
+rpm -Uvh https://evebox.org/files/rpm/development/evebox-development-release.noarch.rpm
 yum install evebox
 ```
