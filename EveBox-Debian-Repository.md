@@ -1,7 +1,5 @@
 ## Stable Release Repository
 
-**Note**: _Currently stable and development builds are the same. After the next release (0.6.0), the stable repository will track tagged releases only._
-
 ```
 sudo apt-get install apt-transport-https wget
 wget -qO - https://evebox.org/files/GPG-KEY-evebox | sudo apt-key add -
