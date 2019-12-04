@@ -1,47 +1,36 @@
 ## Filebeat Directly to Elastic Search
 
-Filebeat can be configured to send eve logs directly to Elastic Search. This is useful if you don't need extra processing by Logstash such as geo-ip looks or user agent parsing. An example configuration for sending eve logs directly to Elastic Search could look like:
+Tested with: Filebeat 7.4.2
+
+Filebeat can be configured to send eve logs directly to Elastic Search. This is useful if you don't need extra processing by Logstash such as geoip lookups or user agent parsing. An example configuration for sending eve logs directly to Elastic Search could look like:
 ```
-filebeat.prospectors:
-- input_type: log
+filebeat.inputs:
+- type: log
+  enabled: true
   paths:
     - /var/log/suricata/eve.json
+
+  # Make the event the root object, instead of under the "json" key.
   json.keys_under_root: true
 
-#name: macos
+  # This is supposed to overwrite the filebeat root keys with the event root
+  # keys, but it doesn't seem to overwite the "host" field.
+  #
+  # The host field is where Suricata stores the sensor_name.
+  overwrite_keys: true
+
+processors:
+- timestamp:
+    field: timestamp
+    layouts:
+      - "2006-01-02T15:04:05.999999-0700"
+
+setup.template.settings:
+  index.number_of_shards: 1
+  #index.codec: best_compression
+  #_source.enabled: false
 
 output.elasticsearch:
-  hosts: ["10.16.1.10:9200"]
-
-#logging.level: debug
-```
-
-## Filebeat to Elastic Search via Logstash
-
-Filebeat can also be configured to send logs to Logstash which can do further processing of the events before sending to Elastic Search.
-
-Example /etc/filebeat/filebeat.yml:
-```
-filebeat:
-
-  prospectors:
-
-    - input_type: log
-      paths:
-        - /var/log/suricata/eve.json
-
-output:
-  logstash:
-    hosts:
-      - logstash.hostname:5044
-```
-
-And then Logstash will need the **beats** input plugin configured to listen on port 5044:
-```
-input {
-    beats {
-        port => 5044
-        codec => json
-    }
-}
+  # Array of hosts to connect to.
+  hosts: ["elasticsearch:9200"]
 ```
