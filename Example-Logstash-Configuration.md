@@ -1,3 +1,5 @@
+A minimal Logstash configuration for reading events with Logstash and sending them directly to Elasticsearch.
+
 ```
 input {
   file {
