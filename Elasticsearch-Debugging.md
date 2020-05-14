@@ -1,4 +1,4 @@
-## Get the mapping for a template
+## Get a template by name
 ```
-curl http://localhost:9200/logstash/_mapping
+curl http://localhost:9200/_cat/templates/logstash
 ```
