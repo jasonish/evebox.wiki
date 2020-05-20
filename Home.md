@@ -6,6 +6,6 @@
 * [Docker](Docker)
 
 ## Ingesting Events with Logstash and/or Filebeat
-* [Example Logstash Configuration](Example-Logstash-Configure)
+* [Example Logstash Configuration](Example-Logstash-Configuration)
 * [Example Filebeat Configuration](Example-Filebeat-Configuration)
 * [Example Filebeat to Logstash Configuration](Example-Filebeat-to-Logstash-Configuration)
