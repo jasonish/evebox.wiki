@@ -1,5 +1,5 @@
 This is an example Filebeat configuration for sending Suricata events directly to Elasticsearch. The Filebeat index template will be used.
-```filebeat.conf
+```filebeat.yml
 filebeat.inputs:
 - type: log
   enabled: true
@@ -26,5 +26,5 @@ output.elasticsearch:
 ```
 Example usage:
 ```
-./bin/filebeat -f logstash.conf
+./bin/filebeat -f filebeat.yml
 ```
