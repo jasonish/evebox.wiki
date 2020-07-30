@@ -4,13 +4,7 @@ An up to date Docker image is maintained https://hub.docker.com/r/jasonish/evebo
 docker pull jasonish/evebox:latest
 ```
 
-To connect to an Elastic Search running in a named container, the EveBox container can be started with a link to the Elastic Search container:
-
-```
-docker run -it -p 5636:5636 --link elasticsearch jasonish/evebox:latest
-```
-
-Or to connect to some other Elastic Search server:
+To run EveBox in Docker against an Elasticsearch server:
 
 ```
 docker run -it -p 5636:5636 jasonish/evebox:latest \
