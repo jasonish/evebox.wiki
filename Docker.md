@@ -16,8 +16,8 @@ Here is an example of running EveBox with its built-in SQLite database on the sa
 docker run --rm -it -v $(pwd)/data:/data \
     -v /var/log/suricata:/var/log/suricata \
     -p 5636:5636 \
-    jasonish/evebox:master \
-    --database sqlite \
+    jasonish/evebox:latest \
+    --datastore sqlite \
     -D /data \
     --input /var/log/suricata/eve.json
 ```
