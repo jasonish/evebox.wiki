@@ -17,3 +17,7 @@ echo "deb http://evebox.org/files/debian unstable main" | sudo tee /etc/apt/sour
 sudo apt-get update
 sudo apt-get install evebox
 ```
+
+## Running
+
+The packages setup EveBox to run with systemd. To set command line options, such as a configuation file, edit `/etc/default/evebox`.
